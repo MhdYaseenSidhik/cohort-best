@@ -32,3 +32,8 @@ Scope of this refresh: **Plant 1 (HZL_DEMO_01) only**, material types ZSPR and Z
 - `forecast.json` (2026-01-01..2026-12-31, 365 days x 50 series = 18,250 rows) extra fields beyond the contract: `uom` on `rows` and `totals`; `totalsByPlant` (sum across mixed units, for reference only); `totalsByGroup`, `byGroupDay`, `byGroupMonth` (per material group and uom: **use these for quantity displays; never add quantities across EA, SET and L**).
 - `totals` = sum of the mean forecast over dayAhead 1-90, 1-180, 1-365 (3 / 6 / 12 months). `byPlantDay` and `byPlantMonth` sum across all materials and therefore mix units.
 - `predicted` is the mean (model metric RMSE); `lower`/`upper` are the 0.1 / 0.9 quantiles. Values are not clipped.
+
+## Forecast re-read (ticket 2, second pass)
+- `create_forecast` was re-run on experiment 6b0e9deab3230c0322ad966a (no new experiment, no re-sync); the new forecast asset is `6b0eab13b3230c0322ad9692` and its CSV is byte-identical (sha256 24708f92...c64e) to the earlier asset `6b0eab12b3230c0322ad968c`. `forecast.json.assetId` and `manifest.forecast.forecastAssetId` point at the new asset.
+- `forecast.json` and `forecast_holdout.json` also carry a top-level `disclaimer` (the source's text): every figure is a simulated POC figure.
+- Planned shutdown days of 2026 (SD0049, SD0050) come from `dim_shutdown_event`; **Context Flow did not give the model the future shutdown dates**.
