@@ -27,7 +27,7 @@ const dirLabel = (d: Direction) => (d === 'lower_is_better' ? 'Lower is better' 
 export function ScorecardTable({ rows, month, onSelect }: { rows: ScoreRow[]; month: string; onSelect: (code: string) => void }) {
   const columns = useMemo<ColumnDef<ScoreRow, any>[]>(() => [
     { id: 'label', header: 'KPI', accessorFn: (r) => r.entry.label, cell: (c) => (
-      <div className="min-w-[200px] max-w-[320px] whitespace-normal"><p className="font-medium text-t1">{c.row.original.entry.label}</p><p className="text-xs text-t3">{c.row.original.entry.definition}</p></div>
+      <span className="block min-w-[200px] max-w-[320px] whitespace-normal py-2"><span className="block font-medium text-t1">{c.row.original.entry.label}</span><span className="block text-xs text-t3">{c.row.original.entry.definition}</span></span>
     ) },
     { id: 'direction', header: 'Direction', accessorFn: (r) => r.entry.direction, cell: (c) => <Badge tone={c.row.original.entry.direction === 'neutral' ? 'neutral' : 'info'}>{dirLabel(c.row.original.entry.direction)}</Badge> },
     { id: 'unit', header: 'Unit', accessorFn: (r) => r.entry.uom, cell: (c) => <span className="text-t2">{c.row.original.entry.uom}</span> },
@@ -39,7 +39,7 @@ export function ScorecardTable({ rows, month, onSelect }: { rows: ScoreRow[]; mo
     { id: 'yoy', header: 'vs same month last year', accessorFn: (r) => r.snap.deltaYoy ?? 0, cell: (c) => <Delta change={c.row.original.snap.deltaYoy} base={c.row.original.snap.yoy} direction={c.row.original.entry.direction} uom={c.row.original.entry.uom} label="" /> },
     { id: 'trend', header: 'Trend', enableSorting: false, cell: (c) => <Sparkline values={c.row.original.spark} label={`${c.row.original.entry.label} monthly trend`} /> },
   ], [month])
-  return <DataTable data={rows} columns={columns} caption="KPI scorecard: every KPI in the catalog" maxHeight="max-h-[640px]" onRowClick={(r) => onSelect(r.entry.code)} initialSort={[]} />
+  return <DataTable data={rows} columns={columns} caption="KPI scorecard: every KPI in the catalog" maxHeight="max-h-[640px]" onRowClick={(r) => onSelect(r.entry.code)} rowLabel={(r) => `Show ${r.entry.label} trend`} initialSort={[]} />
 }
 
 export { titleCase }

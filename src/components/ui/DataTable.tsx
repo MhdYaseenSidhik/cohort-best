@@ -8,13 +8,15 @@ export interface DataTableProps<T> {
   columns: ColumnDef<T, any>[]
   initialSort?: SortingState
   onRowClick?: (row: T) => void
+  /** Accessible name of the row button, e.g. "Open material group Spares". Required in practice whenever onRowClick is set. */
+  rowLabel?: (row: T) => string
   caption: string
   maxHeight?: string
   footer?: React.ReactNode
 }
 
 /** TanStack Table with sortable headers, sticky header and tabular numerals. Tables here are short (<= 50 rows), so no virtualisation. */
-export function DataTable<T>({ data, columns, initialSort = [], onRowClick, caption, maxHeight = 'max-h-[520px]', footer }: DataTableProps<T>) {
+export function DataTable<T>({ data, columns, initialSort = [], onRowClick, rowLabel, caption, maxHeight = 'max-h-[520px]', footer }: DataTableProps<T>) {
   const [sorting, setSorting] = useState<SortingState>(initialSort)
   const table = useReactTable({ data, columns, state: { sorting }, onSortingChange: setSorting, getCoreRowModel: getCoreRowModel(), getSortedRowModel: getSortedRowModel() })
   return (
@@ -45,13 +47,20 @@ export function DataTable<T>({ data, columns, initialSort = [], onRowClick, capt
             <tr
               key={row.id}
               onClick={onRowClick ? () => onRowClick(row.original) : undefined}
-              onKeyDown={onRowClick ? (e) => { if (e.key === 'Enter') onRowClick(row.original) } : undefined}
-              tabIndex={onRowClick ? 0 : undefined}
               className={onRowClick ? 'cursor-pointer transition-colors hover:bg-s2' : ''}
             >
-              {row.getVisibleCells().map((c) => {
+              {row.getVisibleCells().map((c, i) => {
                 const numeric = (c.column.columnDef.meta as { numeric?: boolean } | undefined)?.numeric
-                return <td key={c.id} className={`td ${numeric ? 'td-num' : ''}`}>{flexRender(c.column.columnDef.cell, c.getContext())}</td>
+                const content = flexRender(c.column.columnDef.cell, c.getContext())
+                // Clickable rows: the first cell holds a real button (native Enter and Space; its click bubbles to the row handler).
+                const asButton = onRowClick && i === 0
+                return (
+                  <td key={c.id} className={`td ${numeric ? 'td-num' : ''} ${onRowClick ? 'td-click' : ''}`}>
+                    {asButton ? (
+                      <button type="button" aria-label={rowLabel ? rowLabel(row.original) : undefined} className="row-button">{content}</button>
+                    ) : content}
+                  </td>
+                )
               })}
             </tr>
           ))}

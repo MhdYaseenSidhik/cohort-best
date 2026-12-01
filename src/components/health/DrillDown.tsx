@@ -41,7 +41,7 @@ export function GroupTable({ rows, onPick }: { rows: MaterialRow[]; onPick: (gro
     { id: 'value', header: 'Value', accessorFn: (r) => r.valueInr, meta: { numeric: true }, cell: (c) => <span title={formatInrFull(c.row.original.valueInr)}>{formatInr(c.row.original.valueInr)}</span> },
     { id: 'share', header: 'Share of value', accessorFn: (r) => r.valueInr, meta: { numeric: true }, cell: (c) => `${formatNum(total ? (c.row.original.valueInr / total) * 100 : 0)}%` },
   ], [total])
-  return <DataTable data={data} columns={columns} caption="Material groups" onRowClick={(r) => onPick(r.group)} initialSort={[{ id: 'value', desc: true }]} />
+  return <DataTable data={data} columns={columns} caption="Material groups" onRowClick={(r) => onPick(r.group)} rowLabel={(r) => `Drill down into material group ${titleCase(r.group)}`} initialSort={[{ id: 'value', desc: true }]} />
 }
 
 export function MaterialTable({ rows, onPick }: { rows: MaterialRow[]; onPick: (id: string) => void }) {
@@ -55,7 +55,7 @@ export function MaterialTable({ rows, onPick }: { rows: MaterialRow[]; onPick: (
     { id: 'doh', header: 'Days on hand', accessorFn: (r) => r.daysOnHand, meta: { numeric: true }, cell: (c) => formatNum(c.row.original.daysOnHand) },
     { id: 'value', header: 'Value', accessorFn: (r) => r.valueInr, meta: { numeric: true }, cell: (c) => <span title={formatInrFull(c.row.original.valueInr)}>{formatInr(c.row.original.valueInr)}</span> },
   ], [])
-  return <DataTable data={rows} columns={columns} caption="Materials" onRowClick={(r) => onPick(r.materialId)} initialSort={[{ id: 'value', desc: true }]} />
+  return <DataTable data={rows} columns={columns} caption="Materials" onRowClick={(r) => onPick(r.materialId)} rowLabel={(r) => `Open material ${r.materialId}, ${r.description}`} initialSort={[{ id: 'value', desc: true }]} />
 }
 
 export function DrillPanel({ title, children }: { title: string; children: React.ReactNode }) {

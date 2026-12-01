@@ -26,3 +26,10 @@ Measured against the preview (production build) at 390 and 1440 wide, light and 
 3. (Minor) Slider handle is 20px at 1440; acceptable for a pointer, below 40px if a touch laptop is in scope.
 
 Not verified: screen reader, real touch device, no CI.
+
+## Fix for item 10 (drill-down rows)
+
+- Rows that drill down now hold a real `<button type="button" class="row-button">` in the first cell, named through `rowLabel` (for example "Drill down into material group Mechanical"). The `tr` no longer carries `tabindex`. Enter and Space are native button behaviour; the cell click bubbles to the row handler, so a pointer click anywhere on the row still works.
+- Clickable rows are at least 40px high (`--control-lg`) at every width. Measured: 41px at 390 and 1440, light and dark, on the group list, the material list and the KPI scorecard (scorecard rows are 56px).
+- Measured with `review/rowfix.mjs`: Space on a group button opens its materials, Enter on a material button opens the detail, the focus ring is 2px, there is no horizontal overflow and no console error.
+- Chart `Home` key: not guaranteed. In `review/home-final.mjs` it restores the range at 1440 (consumption and forecast) but not at 390. The supported route is the **Reset range** button in the chart's date range controls, which the earlier recheck found working; `home-final.mjs` could not confirm it by pixel comparison, because clicking the button moves focus off the chart and the focus ring changes the image. The keyboard route for panning and zooming (arrows, + and -) is unchanged.
