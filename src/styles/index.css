@@ -1,0 +1,41 @@
+@import './tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { background: var(--surface-app); }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--text-1);
+    background: var(--surface-app);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus { outline: none; }
+  :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  table { border-collapse: separate; border-spacing: 0; }
+}
+
+@layer components {
+  .num { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-1); }
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface-2), var(--surface-3), var(--surface-2));
+    background-size: 200% 100%;
+    border-radius: var(--radius-sm);
+    animation: shimmer 1.4s linear infinite;
+  }
+  .th { position: sticky; top: 0; background: var(--surface-2); color: var(--text-2); font-weight: 600; font-size: var(--text-xs); text-transform: none; text-align: left; padding: 0 var(--space-3); border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
+  .td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .td-num { text-align: right; font-variant-numeric: tabular-nums; }
+  /* Drill-down rows: 40px minimum height at every width (td height acts as a minimum); the button fills the first cell. */
+  .td-click { height: var(--control-lg); padding-top: 0; padding-bottom: 0; }
+  .row-button { display: flex; align-items: center; min-height: var(--control-lg); width: 100%; text-align: left; border-radius: var(--radius-sm); }
+}
+
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } * { transition-duration: 0ms !important; } }

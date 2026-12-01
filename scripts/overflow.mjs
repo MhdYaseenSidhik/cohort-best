@@ -1,0 +1,11 @@
+import { createRequire } from 'node:module'
+const require = createRequire('/usr/local/lib/node_modules/')
+const { chromium } = require('playwright')
+const [port, screen] = process.argv.slice(2)
+const b = await chromium.launch()
+const p = await (await b.newContext({ viewport: { width: 390, height: 900 } })).newPage()
+await p.goto(`http://127.0.0.1:${port}/#/${screen}`)
+await p.waitForSelector('h1')
+await p.waitForTimeout(1500)
+console.log(JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('main svg, main *')].filter((e) => e.getBoundingClientRect().right > 391 && !e.closest('nav')).slice(0,2).map((e) => { const chain=[]; let n=e; while(n && n.tagName!=='BODY'){chain.push(n.tagName+'.'+String(n.className.baseVal ?? n.className).slice(0,50)+':'+Math.round(n.getBoundingClientRect().width)); n=n.parentElement} return chain.join(' < ') })), null, 1))
+await b.close()
