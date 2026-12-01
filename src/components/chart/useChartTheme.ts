@@ -5,7 +5,11 @@ export interface ChartColors {
   accent: string; actual: string; shutdown: string; shutdownSoft: string
   success: string; danger: string; info: string; warning: string
   series: string[]
+  /** Coarse pointer or phone width: chart controls get 40px touch targets. */
+  touch: boolean
 }
+
+const TOUCH_QUERY = '(pointer: coarse), (max-width: 767px)'
 
 const read = (): ChartColors => {
   const s = getComputedStyle(document.documentElement)
@@ -15,6 +19,7 @@ const read = (): ChartColors => {
     accent: g('accent'), actual: g('chart-actual'), shutdown: g('shutdown'), shutdownSoft: g('shutdown-soft'),
     success: g('success'), danger: g('danger'), info: g('info'), warning: g('warning'),
     series: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => g(`series-${i}`)),
+    touch: !!window.matchMedia?.(TOUCH_QUERY).matches,
   }
 }
 
@@ -27,8 +32,10 @@ export function useChartColors(): ChartColors {
     const mq = window.matchMedia?.('(prefers-color-scheme: dark)')
     const on = () => setC(read())
     mq?.addEventListener('change', on)
+    const tq = window.matchMedia?.(TOUCH_QUERY)
+    tq?.addEventListener('change', on)
     setC(read())
-    return () => { obs.disconnect(); mq?.removeEventListener('change', on) }
+    return () => { obs.disconnect(); mq?.removeEventListener('change', on); tq?.removeEventListener('change', on) }
   }, [])
   return c
 }

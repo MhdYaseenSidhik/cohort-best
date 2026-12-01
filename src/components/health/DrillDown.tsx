@@ -23,7 +23,7 @@ export function Breadcrumb({ plant, group, material, onNav }: { plant: string; g
       {crumbs.map((c, i) => (
         <span key={i} className="inline-flex items-center gap-1">
           {i > 0 && <ChevronRight size={14} className="text-t3" aria-hidden />}
-          {c.current ? <span aria-current="page" className="font-semibold text-t1">{c.label}</span> : <button type="button" onClick={c.onClick} className="inline-flex min-h-c-lg items-center rounded-sm px-1 text-accent hover:underline md:min-h-0">{c.label}</button>}
+          {c.current ? <span aria-current="page" className="font-semibold text-t1">{c.label}</span> : <button type="button" onClick={c.onClick} className="inline-flex min-h-c-lg min-w-c-lg items-center justify-center rounded-sm px-1 text-accent hover:underline md:min-h-c-md">{c.label}</button>}
         </span>
       ))}
     </nav>

@@ -20,7 +20,7 @@ export function ReorderTable({ rows, uomTotals, valueTotal }: { rows: ReorderRow
     { id: 'open', header: 'Open PR / PO', accessorFn: (r) => r.openPrQty + r.openPoQty, meta: { numeric: true }, cell: (c) => `${formatQty(c.row.original.openPrQty)} / ${formatQty(c.row.original.openPoQty)}` },
     { id: 'shutdown', header: 'Shutdown', accessorFn: (r) => r.shutdownId ?? '', cell: (c) => (c.row.original.shutdownId ? <Badge tone="warn">{c.row.original.shutdownId}</Badge> : <span className="text-t3">—</span>) },
     { id: 'reason', header: 'Reason', enableSorting: false, accessorFn: (r) => r.reason, cell: (c) => (
-      <details className="max-w-[320px] whitespace-normal"><summary className="cursor-pointer text-accent">Why</summary><p className="mt-1 text-xs text-t2">{c.row.original.reason}</p></details>
+      <details className="max-w-[320px] whitespace-normal"><summary className="inline-flex min-h-c-lg min-w-c-lg cursor-pointer items-center text-accent md:min-h-c-md">Why</summary><p className="mt-1 text-xs text-t2">{c.row.original.reason}</p></details>
     ) },
   ], [])
   const footer = (

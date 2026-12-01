@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ReorderTable } from '../components/replenishment/ReorderTable'
-import { Select } from '../components/ui/Controls'
+import { Checkbox, Select } from '../components/ui/Controls'
 import { EmptyBlock, Gate } from '../components/ui/States'
 import { PageHeader, Stat } from '../components/ui/Panel'
 import { formatInr, formatInrFull, formatQty, titleCase } from '../data/format'
@@ -24,10 +24,7 @@ export default function ReplenishmentPage() {
             <>
               <div className="card grid grid-cols-2 items-end gap-3 p-3 md:grid-cols-4">
                 <Select label="Priority" value={priority} onChange={setPriority} options={[{ value: 'ALL', label: 'All priorities' }, ...['HIGH', 'MEDIUM', 'LOW'].map((p) => ({ value: p, label: titleCase(p) }))]} />
-                <label className="flex h-c-lg items-center gap-2 text-sm text-t1 md:h-c-md">
-                  <input type="checkbox" checked={shutdownOnly} onChange={(e) => setShutdownOnly(e.target.checked)} className="size-4 accent-[var(--accent)]" />
-                  Shutdown-linked only
-                </label>
+                <Checkbox label="Shutdown-linked only" checked={shutdownOnly} onChange={setShutdownOnly} />
               </div>
               <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
                 <Stat label="Recommendations" value={t.count} hint="reorder.json" />

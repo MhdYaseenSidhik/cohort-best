@@ -1,6 +1,7 @@
 import type { ColumnDef } from '@tanstack/react-table'
 import { useMemo, useState } from 'react'
 import { axisCommon, Chart, tooltipCommon } from '../components/chart/Chart'
+import { Checkbox } from '../components/ui/Controls'
 import { DataTable } from '../components/ui/DataTable'
 import { EmptyBlock, Gate } from '../components/ui/States'
 import { Notice, PageHeader, Panel } from '../components/ui/Panel'
@@ -39,7 +40,7 @@ export default function PlanPage() {
           return (
             <>
               <Notice tone="info" title="Value-based.">{d.note ?? 'Plan, PO and goods-receipt figures are monetary (INR).'}</Notice>
-              <label className="flex h-c-lg items-center gap-2 text-sm md:h-c-md"><input type="checkbox" checked={shutdownOnly} onChange={(e) => setShutdownOnly(e.target.checked)} className="size-4 accent-[var(--accent)]" />Shutdown-driven only</label>
+              <Checkbox label="Shutdown-driven only" checked={shutdownOnly} onChange={setShutdownOnly} />
               {rows.length === 0 ? <EmptyBlock title="No plan rows match" hint="plan_vs_actual.json covers 2024-01 to 2025-12. Widen the month range or reset the filters." onReset={reset} /> : (
                 <>
                   <Panel title="Plan, PO and GR by month" subtitle="Bars: plan, PO and GR value. Line: variance (plan minus actual PO, as published).">

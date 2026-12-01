@@ -29,7 +29,7 @@ export function DataTable<T>({ data, columns, initialSort = [], onRowClick, capt
                 const numeric = (h.column.columnDef.meta as { numeric?: boolean } | undefined)?.numeric
                 return (
                   <th key={h.id} className={`th ${numeric ? 'text-right' : ''}`} aria-sort={sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none'}>
-                    <button type="button" onClick={h.column.getToggleSortingHandler()} className={`inline-flex min-h-c-lg items-center gap-1 font-semibold hover:text-t1 md:min-h-0 ${numeric ? 'flex-row-reverse' : ''}`}>
+                    <button type="button" onClick={h.column.getToggleSortingHandler()} className={`inline-flex min-h-c-lg min-w-c-lg items-center gap-1 font-semibold transition-colors hover:text-t1 ${numeric ? 'flex-row-reverse justify-start' : ''}`}>
                       {flexRender(h.column.columnDef.header, h.getContext())}
                       {sorted === 'asc' && <ArrowUp size={12} aria-hidden />}
                       {sorted === 'desc' && <ArrowDown size={12} aria-hidden />}

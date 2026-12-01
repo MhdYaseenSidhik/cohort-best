@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 interface Opt { value: string; label: string }
@@ -51,7 +52,7 @@ export function Segmented({ label, value, options, onChange }: { label: string; 
             role="radio"
             aria-checked={on}
             onClick={() => onChange(o.value)}
-            className={`h-c-lg rounded-sm px-4 text-sm font-medium transition-colors md:h-c-sm md:px-3 ${on ? 'bg-accent text-accent-contrast shadow-e1' : 'text-t2 hover:bg-s3 hover:text-t1'}`}
+            className={`h-c-lg min-w-c-lg rounded-sm px-4 text-sm font-medium transition-colors md:h-c-sm md:px-3 ${on ? 'bg-accent text-accent-contrast shadow-e1' : 'text-t2 hover:bg-s3 hover:text-t1'}`}
           >
             {o.label}
           </button>
@@ -91,4 +92,20 @@ export function Badge({ tone = 'neutral', children, title }: { tone?: 'neutral' 
     accent: 'bg-accent-soft text-accent',
   }[tone]
   return <span title={title} className={`inline-flex items-center rounded-sm px-2 py-1 text-xs font-semibold ${t}`}>{children}</span>
+}
+
+/** Styled checkbox: the native input stays in the tab order (visually hidden) and drives a token-styled box with a visible focus ring. */
+export function Checkbox({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <label className="group inline-flex h-c-lg min-w-c-lg cursor-pointer items-center gap-2 text-sm text-t1 md:h-c-md">
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
+      <span
+        aria-hidden
+        className="inline-flex size-5 shrink-0 items-center justify-center rounded-sm border border-line-strong bg-s1 text-accent-contrast transition-colors group-hover:border-accent peer-checked:border-accent peer-checked:bg-accent peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--focus-ring)]"
+      >
+        {checked && <Check size={14} strokeWidth={3} />}
+      </span>
+      {label}
+    </label>
+  )
 }

@@ -1,7 +1,7 @@
 import { formatDate, formatNum } from '../../data/format'
 import { movingAverage, shutdownRuns } from '../../data/consumption'
 import type { DayPoint } from '../../data/consumption'
-import { axisCommon, Chart, shutdownAreas } from '../chart/Chart'
+import { axisCommon, Chart, shutdownAreas, sliderZoom } from '../chart/Chart'
 
 /** Daily net consumption with 7- and 30-day moving averages, a date-range brush and shaded shutdown days. */
 export function ConsumptionChart({ points, shutdownDates, uom, brushFrom, brushTo }: { points: DayPoint[]; shutdownDates: Set<string>; uom: string; brushFrom?: string; brushTo?: string }) {
@@ -13,10 +13,11 @@ export function ConsumptionChart({ points, shutdownDates, uom, brushFrom, brushT
   const endValue = brushTo && axis.includes(brushTo) ? brushTo : undefined
   return (
     <Chart
+      zoomControls
       label={`Daily net consumption in ${uom}`}
       height={360}
       build={(c) => ({
-        grid: { left: 8, right: 16, top: 40, bottom: 56, containLabel: true },
+        grid: { left: 8, right: 16, top: 40, bottom: c.touch ? 84 : 56, containLabel: true },
         legend: { top: 0, textStyle: { color: c.text2 }, data: ['Daily', '7-day average', '30-day average', ...(runs.length ? ['Planned shutdown'] : [])] },
         tooltip: {
           trigger: 'axis', backgroundColor: c.surface, borderColor: c.border, textStyle: { color: c.text, fontSize: 12 }, confine: true,
@@ -30,7 +31,7 @@ export function ConsumptionChart({ points, shutdownDates, uom, brushFrom, brushT
         yAxis: { type: 'value', ...axisCommon(c), axisLabel: { color: c.text2, formatter: (v: number) => formatNum(v, 0) }, name: uom, nameTextStyle: { color: c.text2 } },
         dataZoom: [
           { type: 'inside', startValue, endValue },
-          { type: 'slider', height: 22, bottom: 8, startValue, endValue, borderColor: c.border, textStyle: { color: c.text2 } },
+          sliderZoom(c, { startValue, endValue }),
         ],
         series: [
           { name: 'Daily', type: 'line', showSymbol: false, data: points.map((p) => p.value), lineStyle: { color: c.actual, width: 1, opacity: 0.8 }, itemStyle: { color: c.actual }, markArea: runs.length ? shutdownAreas(runs, c) : undefined },

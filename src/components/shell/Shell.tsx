@@ -12,6 +12,13 @@ export function Shell({ view, children }: { view: string; children: ReactNode })
   const search = useSearch()
   return (
     <div className="min-h-screen bg-app text-t1">
+      <a
+        href="#main"
+        onClick={(e) => { e.preventDefault(); const m = document.getElementById('main'); m?.focus(); m?.scrollIntoView() }}
+        className="sr-only z-30 inline-flex min-h-c-lg min-w-c-lg items-center justify-center rounded-sm bg-accent px-4 text-sm font-medium text-accent-contrast focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to content
+      </a>
       <header className="sticky top-0 z-20 border-b border-line bg-s1">
         <div className="mx-auto flex max-w-page items-center justify-between gap-3 px-4 py-3">
           <div className="min-w-0">
@@ -27,7 +34,7 @@ export function Shell({ view, children }: { view: string; children: ReactNode })
       <DisclaimerStrip />
       <div className="mx-auto grid max-w-page gap-4 px-4 py-4 md:grid-cols-[var(--nav-width)_minmax(0,1fr)] md:gap-6 md:py-6">
         <aside className="min-w-0 md:sticky md:top-20 md:self-start"><SideNav view={view} search={search} /></aside>
-        <main id="main" className="flex min-w-0 flex-col gap-4">
+        <main id="main" tabIndex={-1} className="flex min-w-0 flex-col gap-4 outline-none">
           <FilterBar />
           {children}
           <Footer />

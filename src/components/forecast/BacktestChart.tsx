@@ -1,6 +1,6 @@
 import { formatDate, formatNum } from '../../data/format'
 import { shutdownRuns } from '../../data/consumption'
-import { axisCommon, Chart, shutdownAreas } from '../chart/Chart'
+import { axisCommon, Chart, shutdownAreas, sliderZoom } from '../chart/Chart'
 
 export interface BacktestPoint { date: string; actual: number; predicted: number; lower?: number | null; upper?: number | null }
 
@@ -11,10 +11,11 @@ export function BacktestChart({ points, shutdownDates, uom, label, height = 340 
   const hasBand = points.some((p) => p.lower != null && p.upper != null)
   return (
     <Chart
+      zoomControls
       label={label}
       height={height}
       build={(c) => ({
-        grid: { left: 8, right: 16, top: 40, bottom: 56, containLabel: true },
+        grid: { left: 8, right: 16, top: 40, bottom: c.touch ? 84 : 56, containLabel: true },
         legend: { top: 0, textStyle: { color: c.text2 }, data: ['Actual', 'Backtest prediction', ...(hasBand ? ['Backtest band 10–90%'] : []), ...(runs.length ? ['Planned shutdown'] : [])] },
         tooltip: {
           trigger: 'axis', backgroundColor: c.surface, borderColor: c.border, textStyle: { color: c.text, fontSize: 12 }, confine: true,
@@ -29,7 +30,7 @@ export function BacktestChart({ points, shutdownDates, uom, label, height = 340 
         },
         xAxis: { type: 'category', data: axis, boundaryGap: false, ...axisCommon(c), axisLabel: { color: c.text2, hideOverlap: true, formatter: (v: string) => formatDate(v) } },
         yAxis: { type: 'value', ...axisCommon(c), axisLabel: { color: c.text2, formatter: (v: number) => formatNum(v, 0) }, name: uom, nameTextStyle: { color: c.text2 } },
-        dataZoom: [{ type: 'inside' }, { type: 'slider', height: 20, bottom: 8, borderColor: c.border, textStyle: { color: c.text2 } }],
+        dataZoom: [{ type: 'inside' }, sliderZoom(c)],
         series: [
           { name: 'Actual', type: 'line', showSymbol: false, data: points.map((p) => p.actual), lineStyle: { color: c.actual, width: 1.5 }, itemStyle: { color: c.actual } },
           ...(hasBand ? [

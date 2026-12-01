@@ -15,7 +15,14 @@ export function KpiTile({ kpis, code, plant, asOf }: { kpis: Kpis; code: string;
     <article className="card flex min-w-0 flex-col gap-2 p-4" aria-label={entry.label}>
       <header className="flex items-start justify-between gap-2">
         <h3 className="text-xs font-medium text-t2">{entry.label}</h3>
-        <span title={`${entry.definition} Unit: ${entry.uom}. As of ${formatDate(asOf)}.`} aria-label={`Definition: ${entry.definition}`} tabIndex={0} className="text-t3 hover:text-t1"><Info size={14} aria-hidden /></span>
+        <button
+          type="button"
+          title={`${entry.definition} Unit: ${entry.uom}. As of ${formatDate(asOf)}.`}
+          aria-label={`Definition: ${entry.definition}`}
+          className="-mb-3 -mr-3 -mt-3 inline-flex size-c-lg shrink-0 items-center justify-center rounded-sm text-t3 transition-colors hover:text-t1"
+        >
+          <Info size={14} aria-hidden />
+        </button>
       </header>
       <p className="num text-xl font-semibold text-t1" title={snap.value != null ? formatKpiFull(snap.value, entry.uom) : undefined}>
         {snap.value != null ? formatKpiValue(snap.value, entry.uom) : 'n/a'}
