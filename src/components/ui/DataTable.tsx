@@ -1,0 +1,63 @@
+import { flexRender, getCoreRowModel, getSortedRowModel, useReactTable } from '@tanstack/react-table'
+import type { ColumnDef, SortingState } from '@tanstack/react-table'
+import { ArrowDown, ArrowUp } from 'lucide-react'
+import { useState } from 'react'
+
+export interface DataTableProps<T> {
+  data: T[]
+  columns: ColumnDef<T, any>[]
+  initialSort?: SortingState
+  onRowClick?: (row: T) => void
+  caption: string
+  maxHeight?: string
+  footer?: React.ReactNode
+}
+
+/** TanStack Table with sortable headers, sticky header and tabular numerals. Tables here are short (<= 50 rows), so no virtualisation. */
+export function DataTable<T>({ data, columns, initialSort = [], onRowClick, caption, maxHeight = 'max-h-[520px]', footer }: DataTableProps<T>) {
+  const [sorting, setSorting] = useState<SortingState>(initialSort)
+  const table = useReactTable({ data, columns, state: { sorting }, onSortingChange: setSorting, getCoreRowModel: getCoreRowModel(), getSortedRowModel: getSortedRowModel() })
+  return (
+    <div className={`overflow-auto rounded-md border border-line ${maxHeight}`}>
+      <table className="w-full text-sm">
+        <caption className="sr-only">{caption}</caption>
+        <thead>
+          {table.getHeaderGroups().map((hg) => (
+            <tr key={hg.id}>
+              {hg.headers.map((h) => {
+                const sorted = h.column.getIsSorted()
+                const numeric = (h.column.columnDef.meta as { numeric?: boolean } | undefined)?.numeric
+                return (
+                  <th key={h.id} className={`th ${numeric ? 'text-right' : ''}`} aria-sort={sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none'}>
+                    <button type="button" onClick={h.column.getToggleSortingHandler()} className={`inline-flex items-center gap-1 font-semibold hover:text-t1 ${numeric ? 'flex-row-reverse' : ''}`}>
+                      {flexRender(h.column.columnDef.header, h.getContext())}
+                      {sorted === 'asc' && <ArrowUp size={12} aria-hidden />}
+                      {sorted === 'desc' && <ArrowDown size={12} aria-hidden />}
+                    </button>
+                  </th>
+                )
+              })}
+            </tr>
+          ))}
+        </thead>
+        <tbody>
+          {table.getRowModel().rows.map((row) => (
+            <tr
+              key={row.id}
+              onClick={onRowClick ? () => onRowClick(row.original) : undefined}
+              onKeyDown={onRowClick ? (e) => { if (e.key === 'Enter') onRowClick(row.original) } : undefined}
+              tabIndex={onRowClick ? 0 : undefined}
+              className={onRowClick ? 'cursor-pointer transition-colors hover:bg-s2' : ''}
+            >
+              {row.getVisibleCells().map((c) => {
+                const numeric = (c.column.columnDef.meta as { numeric?: boolean } | undefined)?.numeric
+                return <td key={c.id} className={`td ${numeric ? 'td-num' : ''}`}>{flexRender(c.column.columnDef.cell, c.getContext())}</td>
+              })}
+            </tr>
+          ))}
+        </tbody>
+        {footer && <tfoot>{footer}</tfoot>}
+      </table>
+    </div>
+  )
+}
