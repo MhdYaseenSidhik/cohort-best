@@ -25,7 +25,7 @@ describe('screens render with fixture data', () => {
     expect(await screen.findByText('Top alerts')).toBeInTheDocument()
     expect(screen.getByText('Gross inventory value')).toBeInTheDocument()
     expect(screen.getByText('Total stock value.')).toBeInTheDocument()
-    expect(screen.getAllByText(/Simulated POC/).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/Simulated POC figure/).length).toBeGreaterThan(0)
     expect(screen.getAllByText(/Not in data/).length).toBeGreaterThanOrEqual(3)
     expect(screen.getByText('M1', { exact: false })).toBeInTheDocument()
   })

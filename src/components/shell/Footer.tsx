@@ -17,7 +17,7 @@ export function DisclaimerStrip() {
   const { manifest } = useCore()
   return (
     <div role="note" className="border-b border-line bg-warning-soft px-4 py-2 text-xs text-t1">
-      <span className="mx-auto block max-w-page"><strong className="font-semibold">Simulated POC.</strong> {manifest.disclaimer} <span className="whitespace-nowrap text-t2">As of {formatDate(manifest.asOf)}.</span></span>
+      <span className="mx-auto block max-w-page">{manifest.disclaimer} <span className="whitespace-nowrap text-t2">As of {formatDate(manifest.asOf)}.</span></span>
     </div>
   )
 }
