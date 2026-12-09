@@ -282,7 +282,7 @@ tbody tr:hover{background:var(--accent-weak);}
     }
     els.tableHost.innerHTML =
       "<table><thead><tr><th>Material</th><th>Plant</th><th>Month</th>" +
-      '<th class="num">Issued Qty</th><th class="num">Stock Qty</th></tr></thead><tbody>' +
+      '<th class="num">Issued Qty</th><th class="num">Stock Qty</th></tr></thead><tbody id="tbody">' +
       rows.map(function (r) {
         return '<tr><td class="mono-tag">' + r.Material + '</td><td><span class="tag">' + r.Plant +
           "</span></td><td>" + r.Month + '</td><td class="num">' + fmt(Number(r["Issued Qty"])) +
