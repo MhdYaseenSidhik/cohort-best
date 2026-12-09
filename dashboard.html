@@ -52,7 +52,7 @@ button,input,select{font:inherit;color:inherit;}
 h1{font-size:var(--fs-32);font-weight:700;letter-spacing:-.02em;margin-top:var(--sp-1);}
 .sub{font-size:var(--fs-14);color:var(--text-muted);margin-top:var(--sp-2);}
 .btn{
-  height:36px;padding:0 var(--sp-4);border-radius:var(--radius-sm);
+  height:40px;padding:0 var(--sp-4);border-radius:var(--radius-sm);
   border:1px solid var(--border-strong);background:var(--surface);color:var(--text);
   font-size:var(--fs-14);font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:var(--sp-2);
   transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease);
@@ -81,6 +81,10 @@ h2{font-size:var(--fs-20);font-weight:600;letter-spacing:-.01em;}
 /* ---------- chart ---------- */
 .chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--sp-2);align-items:end;height:220px;padding-top:var(--sp-4);border-bottom:1px solid var(--border);}
 .bar-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:var(--sp-2);height:100%;}
+/* The track is whatever vertical space the column has left once the value
+   label is laid out, so a bar sized as a percentage of it can never exceed
+   the chart box at any breakpoint. */
+.bar-track{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center;}
 .bar{width:100%;max-width:44px;border-radius:6px 6px 0 0;background:var(--accent);min-height:2px;
   transition:height var(--dur) var(--ease),filter var(--dur) var(--ease);}
 .bar-col:hover .bar{filter:brightness(1.12);}
@@ -89,8 +93,8 @@ h2{font-size:var(--fs-20);font-weight:600;letter-spacing:-.01em;}
 .chart-axis span{font-size:var(--fs-12);color:var(--text-faint);text-align:center;}
 
 /* ---------- controls ---------- */
-.controls{display:flex;gap:var(--sp-3);flex-wrap:wrap;align-items:flex-end;}
-.field{display:flex;flex-direction:column;gap:6px;}
+.controls{display:flex;gap:var(--sp-3);flex-wrap:wrap;align-items:flex-end;max-width:100%;}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;}
 .field label,.seg-label{font-size:var(--fs-12);font-weight:600;color:var(--text-muted);}
 .input{
   height:40px;min-width:240px;padding:0 var(--sp-3);border-radius:var(--radius-sm);
@@ -100,9 +104,9 @@ h2{font-size:var(--fs-20);font-weight:600;letter-spacing:-.01em;}
 .input:hover{border-color:var(--accent);}
 .input:focus{outline:2px solid var(--accent);outline-offset:1px;}
 .input::placeholder{color:var(--text-faint);}
-.segmented{display:inline-flex;gap:var(--sp-1);padding:var(--sp-1);background:var(--surface-2);
-  border:1px solid var(--border);border-radius:var(--radius-sm);}
-.seg{height:32px;padding:0 var(--sp-3);border:1px solid transparent;border-radius:6px;background:transparent;
+.segmented{display:inline-flex;flex-wrap:wrap;gap:var(--sp-1);padding:var(--sp-1);background:var(--surface-2);
+  border:1px solid var(--border);border-radius:var(--radius-sm);max-width:100%;}
+.seg{height:40px;padding:0 var(--sp-3);border:1px solid transparent;border-radius:6px;background:transparent;
   font-size:var(--fs-14);font-weight:500;color:var(--text-muted);cursor:pointer;
   transition:background var(--dur) var(--ease),color var(--dur) var(--ease);}
 .seg:hover{background:var(--surface);color:var(--text);}
@@ -184,7 +188,7 @@ tbody tr:hover{background:var(--accent-weak);}
     <div class="panel-head">
       <div>
         <h2>Movement detail</h2>
-        <p class="panel-sub" id="rowCount">—</p>
+        <p class="panel-sub" id="rowCount" role="status" aria-live="polite" aria-atomic="true">—</p>
       </div>
       <div class="controls">
         <div class="field">
@@ -202,7 +206,7 @@ tbody tr:hover{background:var(--accent-weak);}
     </div>
     <div id="tableHost" class="table-wrap">
       <table>
-        <thead><tr><th>Material</th><th>Plant</th><th>Month</th><th class="num">Issued Qty</th><th class="num">Stock Qty</th></tr></thead>
+        <thead><tr><th scope="col">Material</th><th scope="col">Plant</th><th scope="col">Month</th><th scope="col" class="num">Issued Qty</th><th scope="col" class="num">Stock Qty</th></tr></thead>
         <tbody id="tbody"><tr><td colspan="5" style="padding:0"><div class="skeleton" style="height:180px;border-radius:0"></div></td></tr></tbody>
       </table>
     </div>
@@ -261,11 +265,14 @@ tbody tr:hover{background:var(--accent-weak);}
       if (i >= 0) totals[i] += Number(r["Issued Qty"]);
     });
     var max = Math.max.apply(null, totals.concat([1]));
+    // Bars are sized as a percentage of .bar-track, which is the space the
+    // chart box actually has after the value label. A fixed pixel scale was
+    // tuned to the 220px desktop box and overflowed the 160px mobile one.
     els.chart.innerHTML = totals.map(function (v, i) {
-      var h = v === 0 ? 2 : Math.round((v / max) * 160) + 8;
+      var pct = v === 0 ? 2 : Math.max(2, Math.round((v / max) * 1000) / 10);
       return '<div class="bar-col" title="' + MONTHS[i] + " 2025: " + fmt(v) + ' issued">' +
         '<span class="bar-val">' + (v ? fmt(v) : "") + "</span>" +
-        '<div class="bar" style="height:' + h + 'px"></div></div>';
+        '<div class="bar-track"><div class="bar" style="height:' + pct + '%"></div></div></div>';
     }).join("");
     els.axis.innerHTML = MONTHS.map(function (m) { return "<span>" + m + "</span>"; }).join("");
     els.chart.setAttribute("data-order", MONTHS.join(","));
@@ -282,8 +289,8 @@ tbody tr:hover{background:var(--accent-weak);}
       return;
     }
     els.tableHost.innerHTML =
-      "<table><thead><tr><th>Material</th><th>Plant</th><th>Month</th>" +
-      '<th class="num">Issued Qty</th><th class="num">Stock Qty</th></tr></thead><tbody id="tbody">' +
+      '<table><thead><tr><th scope="col">Material</th><th scope="col">Plant</th><th scope="col">Month</th>' +
+      '<th scope="col" class="num">Issued Qty</th><th scope="col" class="num">Stock Qty</th></tr></thead><tbody id="tbody">' +
       rows.map(function (r) {
         return '<tr><td class="mono-tag">' + r.Material + '</td><td><span class="tag">' + r.Plant +
           "</span></td><td>" + r.Month + '</td><td class="num">' + fmt(Number(r["Issued Qty"])) +
