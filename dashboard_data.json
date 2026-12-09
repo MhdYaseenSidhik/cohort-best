@@ -1,0 +1,22 @@
+[
+  { "Material": "ZSPR-100045", "Plant": "P100", "Month": "Jan 2025", "Issued Qty": 120, "Stock Qty": 480 },
+  { "Material": "ZSPR-100045", "Plant": "P200", "Month": "Feb 2025", "Issued Qty": 85, "Stock Qty": 395 },
+  { "Material": "ZSPN-200113", "Plant": "P100", "Month": "Feb 2025", "Issued Qty": 40, "Stock Qty": 260 },
+  { "Material": "ZSPN-200113", "Plant": "P300", "Month": "Mar 2025", "Issued Qty": 64, "Stock Qty": 196 },
+  { "Material": "ZSPR-100782", "Plant": "P200", "Month": "Mar 2025", "Issued Qty": 210, "Stock Qty": 1040 },
+  { "Material": "ZSPR-100782", "Plant": "P100", "Month": "Apr 2025", "Issued Qty": 175, "Stock Qty": 865 },
+  { "Material": "ZSPN-200554", "Plant": "P300", "Month": "Apr 2025", "Issued Qty": 32, "Stock Qty": 118 },
+  { "Material": "ZSPN-200554", "Plant": "P200", "Month": "May 2025", "Issued Qty": 28, "Stock Qty": 90 },
+  { "Material": "ZSPR-101320", "Plant": "P100", "Month": "May 2025", "Issued Qty": 310, "Stock Qty": 1520 },
+  { "Material": "ZSPR-101320", "Plant": "P300", "Month": "Jun 2025", "Issued Qty": 265, "Stock Qty": 1255 },
+  { "Material": "ZSPN-200897", "Plant": "P200", "Month": "Jun 2025", "Issued Qty": 54, "Stock Qty": 346 },
+  { "Material": "ZSPN-200897", "Plant": "P100", "Month": "Jul 2025", "Issued Qty": 47, "Stock Qty": 299 },
+  { "Material": "ZSPR-101944", "Plant": "P300", "Month": "Jul 2025", "Issued Qty": 142, "Stock Qty": 610 },
+  { "Material": "ZSPR-101944", "Plant": "P200", "Month": "Aug 2025", "Issued Qty": 98, "Stock Qty": 512 },
+  { "Material": "ZSPN-201276", "Plant": "P100", "Month": "Sep 2025", "Issued Qty": 73, "Stock Qty": 405 },
+  { "Material": "ZSPN-201276", "Plant": "P300", "Month": "Sep 2025", "Issued Qty": 66, "Stock Qty": 339 },
+  { "Material": "ZSPR-102508", "Plant": "P200", "Month": "Oct 2025", "Issued Qty": 188, "Stock Qty": 742 },
+  { "Material": "ZSPR-102508", "Plant": "P100", "Month": "Nov 2025", "Issued Qty": 156, "Stock Qty": 586 },
+  { "Material": "ZSPN-201663", "Plant": "P300", "Month": "Nov 2025", "Issued Qty": 21, "Stock Qty": 84 },
+  { "Material": "ZSPN-201663", "Plant": "P200", "Month": "Dec 2025", "Issued Qty": 35, "Stock Qty": 149 }
+]
