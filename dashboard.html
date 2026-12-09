@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Inventory Health — Stores &amp; Spares (Sample)</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fs-12:12px; --fs-14:14px; --fs-16:16px; --fs-20:20px; --fs-24:24px; --fs-32:32px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-6:24px; --sp-8:32px; --sp-12:48px;
+  --radius-sm:8px; --radius-lg:14px;
+  --dur:180ms; --ease:cubic-bezier(.2,.6,.2,1);
+  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f1f3f6;
+  --text:#11161d; --text-muted:#5b6673; --text-faint:#828d9b;
+  --border:rgba(17,22,29,.12); --border-soft:rgba(17,22,29,.07);
+  --accent:#2f5bd7; --accent-weak:rgba(47,91,215,.12); --on-accent:#fff;
+  --success:#1f7a4d; --warning:#9a6200; --danger:#b3261e;
+  --shadow-1:0 1px 2px rgba(16,24,40,.06);
+  --shadow-2:0 2px 8px rgba(16,24,40,.08);
+  --shadow-3:0 12px 28px rgba(16,24,40,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b0f16; --surface:#131926; --surface-2:#1b2231;
+    --text:#eef2f8; --text-muted:#a3aec0; --text-faint:#7e8899;
+    --border:rgba(255,255,255,.14); --border-soft:rgba(255,255,255,.08);
+    --accent:#7aa2ff; --accent-weak:rgba(122,162,255,.16); --on-accent:#0b0f16;
+    --success:#4ac98a; --warning:#e0a33e; --danger:#ff8a80;
+    --shadow-1:none; --shadow-2:none; --shadow-3:0 12px 28px rgba(0,0,0,.45);
+  }
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:var(--fs-14);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:var(--sp-8) var(--sp-6) var(--sp-12)}
+header.page{display:flex;flex-wrap:wrap;gap:var(--sp-4);align-items:flex-end;justify-content:space-between;margin-bottom:var(--sp-6)}
+h1{font-size:var(--fs-24);font-weight:650;letter-spacing:-.01em}
+.sub{color:var(--text-muted);font-size:var(--fs-13,13px);margin-top:var(--sp-1)}
+.meta{color:var(--text-faint);font-size:var(--fs-12)}
+.controls{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-bottom:var(--sp-6)}
+.field{display:flex;flex-direction:column;gap:var(--sp-1)}
+label{font-size:var(--fs-12);font-weight:600;color:var(--text-muted);letter-spacing:.01em}
+input[type=search],select{
+  appearance:none;-webkit-appearance:none;height:40px;min-width:220px;
+  padding:0 var(--sp-3);border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--surface);color:var(--text);font:inherit;font-size:var(--fs-14);
+  transition:border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+select{padding-right:var(--sp-8);background-image:linear-gradient(45deg,transparent 50%,var(--text-muted) 50%),linear-gradient(135deg,var(--text-muted) 50%,transparent 50%);background-position:calc(100% - 18px) 18px,calc(100% - 13px) 18px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+input[type=search]:hover,select:hover{border-color:var(--text-faint)}
+input[type=search]:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.btn{height:40px;padding:0 var(--sp-4);border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-weight:600;cursor:pointer;align-self:flex-end;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.btn:hover{background:var(--surface-2)}
+.btn:active{transform:translateY(1px)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-4);margin-bottom:var(--sp-6)}
+.card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius-lg);box-shadow:var(--shadow-1);padding:var(--sp-4)}
+.kpi .k-label{font-size:var(--fs-12);font-weight:650;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)}
+.kpi .k-value{font-size:var(--fs-32);font-weight:680;letter-spacing:-.02em;margin:var(--sp-2) 0 var(--sp-1);font-variant-numeric:tabular-nums}
+.kpi .k-def{font-size:var(--fs-12);color:var(--text-muted)}
+.kpi .k-base{font-size:var(--fs-12);color:var(--text-faint);margin-top:var(--sp-2);padding-top:var(--sp-2);border-top:1px solid var(--border-soft)}
+.panel{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius-lg);box-shadow:var(--shadow-2);margin-bottom:var(--sp-6);overflow:hidden}
+.panel-head{padding:var(--sp-4) var(--sp-4) var(--sp-3);border-bottom:1px solid var(--border-soft);display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:baseline;justify-content:space-between}
+.panel-head h2{font-size:var(--fs-16);font-weight:650}
+.panel-head .note{font-size:var(--fs-12);color:var(--text-muted)}
+.chart{padding:var(--sp-4)}
+.chart svg{width:100%;height:260px;display:block;overflow:visible}
+.bar rect{fill:var(--accent);rx:4;transition:opacity var(--dur) var(--ease)}
+.bar:hover rect{opacity:.78}
+.axis text{fill:var(--text-muted);font-size:11px}
+.gridline{stroke:var(--border-soft);stroke-width:1}
+.bar .val{fill:var(--text-muted);font-size:11px;font-weight:600}
+.tbl-scroll{max-height:460px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:var(--fs-14)}
+thead th{position:sticky;top:0;background:var(--surface-2);z-index:1;text-align:left;font-size:var(--fs-12);text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--border)}
+tbody td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--border-soft);color:var(--text)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--surface-2)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;padding:2px var(--sp-2);border-radius:999px;background:var(--accent-weak);color:var(--accent);font-size:var(--fs-12);font-weight:650}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.state{padding:var(--sp-12) var(--sp-4);text-align:center}
+.state h3{font-size:var(--fs-16);font-weight:650;margin-bottom:var(--sp-1)}
+.state p{color:var(--text-muted);max-width:52ch;margin:0 auto}
+.error{border:1px solid var(--danger);border-radius:var(--radius-lg);background:var(--surface);padding:var(--sp-4);margin-bottom:var(--sp-6);box-shadow:var(--shadow-2)}
+.error h3{color:var(--danger);font-size:var(--fs-16);font-weight:650;margin-bottom:var(--sp-1)}
+.error p{color:var(--text-muted)}
+.error .mono{display:block;margin-top:var(--sp-2);color:var(--text-faint);word-break:break-word}
+.skel{background:linear-gradient(90deg,var(--surface-2) 25%,var(--border-soft) 37%,var(--surface-2) 63%);background-size:400% 100%;animation:sh 1.4s ease infinite;border-radius:6px}
+@keyframes sh{0%{background-position:100% 0}100%{background-position:0 0}}
+.hidden{display:none !important}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){
+  .wrap{padding:var(--sp-6) var(--sp-4) var(--sp-8)}
+  .kpis{grid-template-columns:1fr}
+  input[type=search],select{min-width:0;width:100%}
+  .field{width:100%}
+  .btn{width:100%}
+  .kpi .k-value{font-size:var(--fs-24)}
+  thead th,tbody td{padding:var(--sp-2) var(--sp-3)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page">
+    <div>
+      <h1>Inventory Health — Stores &amp; Spares</h1>
+      <p class="sub">Sample dataset · material types ZSPR and ZSPN · Jan–Dec 2025</p>
+    </div>
+    <p class="meta" id="refreshed">Source: dashboard_data.json</p>
+  </header>
+
+  <div class="error hidden" id="errorBox" role="alert">
+    <h3>Could not load dashboard_data.json</h3>
+    <p id="errorMsg">The data request failed, so no figures are shown. Serve this folder over HTTP (<span class="mono">python3 -m http.server</span>) and reload — opening the file directly with file:// blocks the fetch.</p>
+    <span class="mono" id="errorDetail"></span>
+  </div>
+
+  <section class="controls" id="controls" aria-label="Filters">
+    <div class="field">
+      <label for="search">Search materials</label>
+      <input type="search" id="search" placeholder="Material, plant or month…" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label for="plant">Plant</label>
+      <select id="plant"><option value="__all__">All plants</option></select>
+    </div>
+    <button class="btn" id="reset" type="button">Reset filters</button>
+  </section>
+
+  <section class="kpis" id="kpis" aria-label="Key figures"></section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Issued quantity by month</h2>
+      <span class="note" id="chartNote">Definition: sum of Issued Qty per calendar month · period Jan–Dec 2025</span>
+    </div>
+    <div class="chart" id="chart"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Rows <span class="chip" id="rowCount">0</span></h2>
+      <span class="note">Drill-down: every figure above decomposes to these material/plant/month lines</span>
+    </div>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr>
+          <th scope="col">Material</th><th scope="col">Plant</th><th scope="col">Month</th>
+          <th scope="col" class="num">Issued Qty</th><th scope="col" class="num">Stock Qty</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="state hidden" id="emptyState">
+        <h3>No rows match these filters</h3>
+        <p>Clear the search box or pick “All plants” to see the full sample dataset again.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var rows = [];
+
+  var el = {
+    error: document.getElementById("errorBox"),
+    errorMsg: document.getElementById("errorMsg"),
+    errorDetail: document.getElementById("errorDetail"),
+    controls: document.getElementById("controls"),
+    kpis: document.getElementById("kpis"),
+    chart: document.getElementById("chart"),
+    tbody: document.getElementById("tbody"),
+    empty: document.getElementById("emptyState"),
+    rowCount: document.getElementById("rowCount"),
+    search: document.getElementById("search"),
+    plant: document.getElementById("plant"),
+    reset: document.getElementById("reset"),
+    refreshed: document.getElementById("refreshed")
+  };
+
+  function num(v) { var n = Number(String(v == null ? "" : v).replace(/[,\s]/g, "")); return isFinite(n) ? n : 0; }
+  function fmt(n) { return n.toLocaleString("en-IN"); }
+  function monthIndex(m) { var k = String(m || "").trim().slice(0, 3).toLowerCase();
+    for (var i = 0; i < MONTHS.length; i++) { if (MONTHS[i].toLowerCase() === k) return i; } return -1; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  function showError(msg, detail) {
+    el.error.classList.remove("hidden");
+    if (msg) el.errorMsg.textContent = msg;
+    el.errorDetail.textContent = detail || "";
+    el.controls.classList.add("hidden");
+    el.kpis.innerHTML = "";
+    el.chart.innerHTML = "";
+    el.tbody.innerHTML = "";
+    el.rowCount.textContent = "0";
+  }
+
+  function skeleton() {
+    var h = "";
+    for (var i = 0; i < 4; i++) h += '<div class="card kpi"><div class="skel" style="height:14px;width:60%"></div>' +
+      '<div class="skel" style="height:34px;width:45%;margin:12px 0 8px"></div>' +
+      '<div class="skel" style="height:12px;width:80%"></div></div>';
+    el.kpis.innerHTML = h;
+    el.chart.innerHTML = '<div class="skel" style="height:260px"></div>';
+  }
+
+  function normalise(raw) {
+    if (!Array.isArray(raw)) throw new Error("Expected a JSON array of rows, got " + typeof raw);
+    var out = [], skipped = 0;
+    for (var i = 0; i < raw.length; i++) {
+      var r = raw[i] || {};
+      var material = String(r.Material == null ? "" : r.Material).trim();
+      var plant = String(r.Plant == null ? "" : r.Plant).trim();
+      var month = String(r.Month == null ? "" : r.Month).trim();
+      if (!material && !plant && !month) { skipped++; continue; }
+      out.push({
+        material: material || "—",
+        plant: plant || "—",
+        month: month || "—",
+        mi: monthIndex(month),
+        issued: num(r["Issued Qty"]),
+        stock: num(r["Stock Qty"])
+      });
+    }
+    if (!out.length) throw new Error("The file loaded but contained no usable rows (" + skipped + " skipped).");
+    return out;
+  }
+
+  function kpi(label, value, definition, baseline) {
+    return '<article class="card kpi"><div class="k-label">' + esc(label) + '</div>' +
+      '<div class="k-value">' + esc(value) + '</div>' +
+      '<div class="k-def">' + esc(definition) + '</div>' +
+      '<div class="k-base">' + esc(baseline) + '</div></article>';
+  }
+
+  function renderKpis(view, scope) {
+    var issued = 0, stock = 0, mats = {}, plants = {};
+    for (var i = 0; i < view.length; i++) {
+      issued += view[i].issued; stock += view[i].stock;
+      mats[view[i].material] = 1; plants[view[i].plant] = 1;
+    }
+    el.kpis.innerHTML =
+      kpi("Total issued qty", fmt(issued), "Sum of Issued Qty over the rows in view.", "Sample data · Jan–Dec 2025 · " + scope) +
+      kpi("Total stock qty", fmt(stock), "Sum of Stock Qty over the rows in view.", "Sample data · Jan–Dec 2025 · " + scope) +
+      kpi("Materials", fmt(Object.keys(mats).length), "Distinct Material codes in view (ZSPR + ZSPN).", "Sample data · Jan–Dec 2025 · " + scope) +
+      kpi("Plants", fmt(Object.keys(plants).length), "Distinct Plant codes in view.", "Sample data · Jan–Dec 2025 · " + scope);
+  }
+
+  function renderChart(view) {
+    var totals = MONTHS.map(function () { return 0; }), any = false;
+    for (var i = 0; i < view.length; i++) {
+      if (view[i].mi >= 0) { totals[view[i].mi] += view[i].issued; any = true; }
+    }
+    if (!any) {
+      el.chart.innerHTML = '<div class="state"><h3>Nothing to chart</h3><p>' +
+        (view.length
+          ? "The rows in view carry no recognisable month, so issued quantity cannot be aggregated by calendar month."
+          : "No rows match the current search and plant filter. Clear them to see Jan\u2013Dec 2025 again.") +
+        "</p></div>";
+      return;
+    }
+    var W = 960, H = 260, padL = 48, padR = 8, padB = 28, padT = 16;
+    var max = Math.max.apply(null, totals) || 1;
+    var step = Math.ceil(max / 4);
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var slot = plotW / MONTHS.length, bw = Math.min(46, slot * 0.6);
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Issued quantity by month">';
+    for (var g = 0; g <= 4; g++) {
+      var val = step * g, y = padT + plotH - (val / (step * 4 || 1)) * plotH;
+      s += '<line class="gridline" x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" />';
+      s += '<text class="axis" x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" fill="currentColor" style="fill:var(--text-muted);font-size:11px">' + fmt(val) + '</text>';
+    }
+    for (var m = 0; m < MONTHS.length; m++) {
+      var v = totals[m];
+      var h = (v / (step * 4 || 1)) * plotH;
+      var x = padL + slot * m + (slot - bw) / 2;
+      var y2 = padT + plotH - h;
+      s += '<g class="bar"><title>' + MONTHS[m] + ' 2025: ' + fmt(v) + ' issued</title>';
+      if (h > 0) s += '<rect x="' + x + '" y="' + y2 + '" width="' + bw + '" height="' + h + '" rx="4" />';
+      if (v > 0) s += '<text class="val" x="' + (x + bw / 2) + '" y="' + (y2 - 6) + '" text-anchor="middle">' + fmt(v) + '</text>';
+      s += '<text class="axis" x="' + (padL + slot * m + slot / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + MONTHS[m] + '</text></g>';
+    }
+    el.chart.innerHTML = s + "</svg>";
+  }
+
+  function renderTable(view) {
+    el.rowCount.textContent = fmt(view.length);
+    if (!view.length) { el.tbody.innerHTML = ""; el.empty.classList.remove("hidden"); return; }
+    el.empty.classList.add("hidden");
+    var h = "";
+    for (var i = 0; i < view.length; i++) {
+      var r = view[i];
+      h += "<tr><td class='mono'>" + esc(r.material) + "</td><td>" + esc(r.plant) + "</td><td>" + esc(r.month) +
+        "</td><td class='num'>" + fmt(r.issued) + "</td><td class='num'>" + fmt(r.stock) + "</td></tr>";
+    }
+    el.tbody.innerHTML = h;
+  }
+
+  function apply() {
+    var q = el.search.value.trim().toLowerCase();
+    var p = el.plant.value;
+    var view = rows.filter(function (r) {
+      if (p !== "__all__" && r.plant !== p) return false;
+      if (!q) return true;
+      return (r.material + " " + r.plant + " " + r.month).toLowerCase().indexOf(q) !== -1;
+    });
+    var scope = (p === "__all__" ? "all plants" : "plant " + p) + (q ? ' · search "' + q + '"' : "");
+    renderKpis(view, scope);
+    renderChart(view);
+    renderTable(view);
+  }
+
+  function fillPlants() {
+    var seen = {}, list = [];
+    for (var i = 0; i < rows.length; i++) { if (!seen[rows[i].plant]) { seen[rows[i].plant] = 1; list.push(rows[i].plant); } }
+    list.sort();
+    var h = '<option value="__all__">All plants</option>';
+    for (var j = 0; j < list.length; j++) h += '<option value="' + esc(list[j]) + '">' + esc(list[j]) + "</option>";
+    el.plant.innerHTML = h;
+  }
+
+  el.search.addEventListener("input", apply);
+  el.plant.addEventListener("change", apply);
+  el.reset.addEventListener("click", function () { el.search.value = ""; el.plant.value = "__all__"; apply(); });
+
+  skeleton();
+
+  fetch("dashboard_data.json", { cache: "no-store" })
+    .then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status + " " + res.statusText + " for dashboard_data.json");
+      return res.json();
+    })
+    .then(function (raw) {
+      rows = normalise(raw);
+      fillPlants();
+      apply();
+      el.refreshed.textContent = "Source: dashboard_data.json · " + rows.length + " rows · refreshed " +
+        new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+    })
+    .catch(function (err) {
+      showError(null, String(err && err.message ? err.message : err));
+    });
+})();
+</script>
+</body>
+</html>
