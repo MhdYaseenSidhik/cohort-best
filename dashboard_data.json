@@ -1,0 +1,22 @@
+[
+  { "Material": "SPR-10021", "Plant": "P1100", "Month": "Jan 2025", "Issued Qty": 120, "Stock Qty": 480 },
+  { "Material": "VLV-20013", "Plant": "P1200", "Month": "Jan 2025", "Issued Qty": 45, "Stock Qty": 210 },
+  { "Material": "PMP-30002", "Plant": "P1300", "Month": "Feb 2025", "Issued Qty": 18, "Stock Qty": 96 },
+  { "Material": "SPR-10045", "Plant": "P1100", "Month": "Feb 2025", "Issued Qty": 86, "Stock Qty": 352 },
+  { "Material": "MTR-40011", "Plant": "P1200", "Month": "Mar 2025", "Issued Qty": 12, "Stock Qty": 60 },
+  { "Material": "FLT-60019", "Plant": "P1300", "Month": "Mar 2025", "Issued Qty": 240, "Stock Qty": 900 },
+  { "Material": "SPR-10021", "Plant": "P1100", "Month": "Apr 2025", "Issued Qty": 134, "Stock Qty": 346 },
+  { "Material": "GSK-70008", "Plant": "P1400", "Month": "Apr 2025", "Issued Qty": 310, "Stock Qty": 1250 },
+  { "Material": "SEA-50004", "Plant": "P1200", "Month": "May 2025", "Issued Qty": 64, "Stock Qty": 188 },
+  { "Material": "VLV-20067", "Plant": "P1300", "Month": "May 2025", "Issued Qty": 28, "Stock Qty": 142 },
+  { "Material": "SPR-10078", "Plant": "P1100", "Month": "Jun 2025", "Issued Qty": 97, "Stock Qty": 263 },
+  { "Material": "PMP-30002", "Plant": "P1400", "Month": "Jun 2025", "Issued Qty": 9, "Stock Qty": 87 },
+  { "Material": "MTR-40011", "Plant": "P1200", "Month": "Jul 2025", "Issued Qty": 15, "Stock Qty": 45 },
+  { "Material": "FLT-60019", "Plant": "P1100", "Month": "Jul 2025", "Issued Qty": 205, "Stock Qty": 695 },
+  { "Material": "GSK-70008", "Plant": "P1300", "Month": "Aug 2025", "Issued Qty": 288, "Stock Qty": 962 },
+  { "Material": "SEA-50004", "Plant": "P1200", "Month": "Sep 2025", "Issued Qty": 71, "Stock Qty": 117 },
+  { "Material": "SPR-10045", "Plant": "P1400", "Month": "Oct 2025", "Issued Qty": 52, "Stock Qty": 300 },
+  { "Material": "VLV-20013", "Plant": "P1100", "Month": "Nov 2025", "Issued Qty": 38, "Stock Qty": 172 },
+  { "Material": "SPR-10021", "Plant": "P1300", "Month": "Dec 2025", "Issued Qty": 110, "Stock Qty": 236 },
+  { "Material": "FLT-60019", "Plant": "P1200", "Month": "Dec 2025", "Issued Qty": 0, "Stock Qty": 540 }
+]
