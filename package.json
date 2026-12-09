@@ -1,0 +1,13 @@
+{
+  "name": "cohort-best-dashboard-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Acceptance tests for the sample inventory dashboard (dashboard.html + dashboard_data.json).",
+  "scripts": {
+    "test": "playwright test",
+    "test:data": "python3 validate_dashboard_data.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
+  }
+}
