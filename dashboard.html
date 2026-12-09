@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Inventory &amp; Forecasting Cell — Stores Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --fs-12:.75rem; --fs-14:.875rem; --fs-16:1rem; --fs-20:1.25rem; --fs-24:1.5rem; --fs-32:2rem;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-6:24px; --sp-8:32px; --sp-12:48px;
+  --radius-sm:8px; --radius-lg:14px;
+  --elev-1:0 1px 2px rgba(15,23,42,.06);
+  --elev-2:0 2px 8px rgba(15,23,42,.08);
+  --elev-3:0 12px 32px rgba(15,23,42,.12);
+  --dur:180ms; --ease:cubic-bezier(.2,.7,.3,1);
+
+  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f1f3f6;
+  --text:#0f172a; --text-muted:#5b6679; --text-faint:#8a93a4;
+  --border:rgba(15,23,42,.10); --border-strong:rgba(15,23,42,.16);
+  --accent:#2f5fe0; --accent-weak:rgba(47,95,224,.10); --accent-contrast:#ffffff;
+  --success:#117a4b; --warning:#a65a00; --danger:#b3261e; --info:#1d6fa5;
+}
+html[data-theme="dark"]{
+  --bg:#0b1020; --surface:#141a2c; --surface-2:#1b2237;
+  --text:#eef2f9; --text-muted:#a4aec3; --text-faint:#7c889f;
+  --border:rgba(255,255,255,.12); --border-strong:rgba(255,255,255,.20);
+  --accent:#7aa0ff; --accent-weak:rgba(122,160,255,.16); --accent-contrast:#0b1020;
+  --success:#4ec38a; --warning:#e0a44a; --danger:#ef8279; --info:#6fb6e4;
+  --elev-1:none; --elev-2:none; --elev-3:none;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--font-sans); font-size:var(--fs-14); line-height:1.5;
+  background:var(--bg); color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p,figure{margin:0;}
+button,input,select{font:inherit;color:inherit;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius-sm);}
+
+.shell{max-width:1240px;margin:0 auto;padding:var(--sp-8) var(--sp-6) var(--sp-12);}
+
+/* ---------- header ---------- */
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap;margin-bottom:var(--sp-8);}
+.eyebrow{font-size:var(--fs-12);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);}
+h1{font-size:var(--fs-32);font-weight:700;letter-spacing:-.02em;margin-top:var(--sp-1);}
+.sub{font-size:var(--fs-14);color:var(--text-muted);margin-top:var(--sp-2);}
+.btn{
+  height:36px;padding:0 var(--sp-4);border-radius:var(--radius-sm);
+  border:1px solid var(--border-strong);background:var(--surface);color:var(--text);
+  font-size:var(--fs-14);font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:var(--sp-2);
+  transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease);
+}
+.btn:hover{background:var(--surface-2);}
+.btn:active{transform:translateY(1px);}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-contrast);}
+.btn-primary:hover{background:var(--accent);filter:brightness(1.06);}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+
+/* ---------- kpi cards ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-4);margin-bottom:var(--sp-6);}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--elev-1);}
+.kpi{padding:var(--sp-6);display:flex;flex-direction:column;gap:var(--sp-2);}
+.kpi-label{font-size:var(--fs-12);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);}
+.kpi-value{font-size:var(--fs-32);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.kpi-note{font-size:var(--fs-12);color:var(--text-muted);}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-12);font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-weak);color:var(--accent);width:max-content;}
+
+/* ---------- panels ---------- */
+.panel{padding:var(--sp-6);margin-bottom:var(--sp-6);}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-4);margin-bottom:var(--sp-6);flex-wrap:wrap;}
+h2{font-size:var(--fs-20);font-weight:600;letter-spacing:-.01em;}
+.panel-sub{font-size:var(--fs-12);color:var(--text-muted);}
+
+/* ---------- chart ---------- */
+.chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--sp-2);align-items:end;height:220px;padding-top:var(--sp-4);border-bottom:1px solid var(--border);}
+.bar-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:var(--sp-2);height:100%;}
+.bar{width:100%;max-width:44px;border-radius:6px 6px 0 0;background:var(--accent);min-height:2px;
+  transition:height var(--dur) var(--ease),filter var(--dur) var(--ease);}
+.bar-col:hover .bar{filter:brightness(1.12);}
+.bar-val{font-size:var(--fs-12);font-weight:600;font-variant-numeric:tabular-nums;color:var(--text-muted);}
+.chart-axis{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--sp-2);margin-top:var(--sp-2);}
+.chart-axis span{font-size:var(--fs-12);color:var(--text-faint);text-align:center;}
+
+/* ---------- controls ---------- */
+.controls{display:flex;gap:var(--sp-3);flex-wrap:wrap;align-items:flex-end;}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field label,.seg-label{font-size:var(--fs-12);font-weight:600;color:var(--text-muted);}
+.input{
+  height:40px;min-width:240px;padding:0 var(--sp-3);border-radius:var(--radius-sm);
+  border:1px solid var(--border-strong);background:var(--surface);
+  transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
+}
+.input:hover{border-color:var(--accent);}
+.input:focus{outline:2px solid var(--accent);outline-offset:1px;}
+.input::placeholder{color:var(--text-faint);}
+.segmented{display:inline-flex;gap:var(--sp-1);padding:var(--sp-1);background:var(--surface-2);
+  border:1px solid var(--border);border-radius:var(--radius-sm);}
+.seg{height:32px;padding:0 var(--sp-3);border:1px solid transparent;border-radius:6px;background:transparent;
+  font-size:var(--fs-14);font-weight:500;color:var(--text-muted);cursor:pointer;
+  transition:background var(--dur) var(--ease),color var(--dur) var(--ease);}
+.seg:hover{background:var(--surface);color:var(--text);}
+.seg[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-contrast);box-shadow:var(--elev-1);}
+
+/* ---------- table ---------- */
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:var(--radius-lg);margin-top:var(--sp-6);}
+table{width:100%;border-collapse:collapse;background:var(--surface);}
+thead th{
+  position:sticky;top:0;background:var(--surface-2);text-align:left;
+  font-size:var(--fs-12);font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);
+  padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--border);white-space:nowrap;
+}
+tbody td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--border);font-size:var(--fs-14);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr{transition:background var(--dur) var(--ease);}
+tbody tr:hover{background:var(--accent-weak);}
+.num{text-align:right;font-variant-numeric:tabular-nums;}
+.mono-tag{font-weight:600;}
+.tag{display:inline-block;font-size:var(--fs-12);font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-muted);}
+
+/* ---------- states ---------- */
+.skeleton{background:linear-gradient(90deg,var(--surface-2) 25%,var(--border) 37%,var(--surface-2) 63%);
+  background-size:400% 100%;animation:shimmer 1.4s ease infinite;border-radius:var(--radius-sm);}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+.state{padding:var(--sp-12) var(--sp-6);text-align:center;}
+.state h3{font-size:var(--fs-16);font-weight:600;margin-bottom:var(--sp-2);}
+.state p{font-size:var(--fs-14);color:var(--text-muted);margin-bottom:var(--sp-4);}
+.error-box{border:1px solid var(--danger);background:color-mix(in srgb,var(--danger) 8%,transparent);
+  border-radius:var(--radius-lg);padding:var(--sp-6);}
+.error-box h3{color:var(--danger);}
+.footnote{font-size:var(--fs-12);color:var(--text-faint);margin-top:var(--sp-6);}
+
+@media (max-width:1000px){ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:620px){
+  .shell{padding:var(--sp-6) var(--sp-4) var(--sp-8);}
+  h1{font-size:var(--fs-24);}
+  .kpis{grid-template-columns:1fr;}
+  .input{min-width:0;width:100%;}
+  .field{width:100%;}
+  .chart{height:160px;gap:3px;}
+  .bar-val{display:none;}
+  .chart-axis span{font-size:10px;}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">Inventory &amp; Forecasting Cell</div>
+      <h1>Stores &amp; Spares — 2025 movement</h1>
+      <p class="sub">Sample extract · issued quantity and closing stock by material, plant and month.</p>
+    </div>
+    <button id="themeBtn" class="btn" type="button" aria-pressed="false">Dark mode</button>
+  </header>
+
+  <section class="kpis" id="kpis" aria-label="Headline KPIs">
+    <div class="card kpi"><div class="kpi-label">Records</div><div class="kpi-value skeleton" style="height:38px;width:90px">&nbsp;</div></div>
+    <div class="card kpi"><div class="kpi-label">Total issued</div><div class="kpi-value skeleton" style="height:38px;width:120px">&nbsp;</div></div>
+    <div class="card kpi"><div class="kpi-label">Closing stock</div><div class="kpi-value skeleton" style="height:38px;width:120px">&nbsp;</div></div>
+    <div class="card kpi"><div class="kpi-label">Materials</div><div class="kpi-value skeleton" style="height:38px;width:70px">&nbsp;</div></div>
+  </section>
+
+  <section class="card panel" aria-label="Issued quantity by month">
+    <div class="panel-head">
+      <div>
+        <h2>Issued quantity by month</h2>
+        <p class="panel-sub">Calendar order, Jan–Dec 2025. Reflects the current filters.</p>
+      </div>
+      <span class="pill" id="chartTotal">—</span>
+    </div>
+    <div class="chart" id="chart" role="img" aria-label="Bar chart of issued quantity by month"></div>
+    <div class="chart-axis" id="chartAxis"></div>
+  </section>
+
+  <section class="card panel" aria-label="Movement detail">
+    <div class="panel-head">
+      <div>
+        <h2>Movement detail</h2>
+        <p class="panel-sub" id="rowCount">—</p>
+      </div>
+      <div class="controls">
+        <div class="field">
+          <span class="seg-label" id="plantLabel">Plant</span>
+          <div class="segmented" id="plant" role="group" aria-labelledby="plantLabel">
+            <button type="button" class="seg" data-plant="ALL" aria-pressed="true">All plants</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="search">Search</label>
+          <input class="input" id="search" type="search" placeholder="Material, plant or month…" autocomplete="off" />
+        </div>
+        <button class="btn" id="resetBtn" type="button">Clear filters</button>
+      </div>
+    </div>
+    <div id="tableHost" class="table-wrap">
+      <table>
+        <thead><tr><th>Material</th><th>Plant</th><th>Month</th><th class="num">Issued Qty</th><th class="num">Stock Qty</th></tr></thead>
+        <tbody id="tbody"><tr><td colspan="5" style="padding:0"><div class="skeleton" style="height:180px;border-radius:0"></div></td></tr></tbody>
+      </table>
+    </div>
+    <p class="footnote" id="footnote">Loading dashboard_data.json…</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var ALL = [];
+  var els = {
+    kpis: document.getElementById("kpis"),
+    chart: document.getElementById("chart"),
+    axis: document.getElementById("chartAxis"),
+    chartTotal: document.getElementById("chartTotal"),
+    tableHost: document.getElementById("tableHost"),
+    plant: document.getElementById("plant"),
+    search: document.getElementById("search"),
+    reset: document.getElementById("resetBtn"),
+    rowCount: document.getElementById("rowCount"),
+    footnote: document.getElementById("footnote"),
+    theme: document.getElementById("themeBtn")
+  };
+  var fmt = function (n) { return n.toLocaleString("en-US"); };
+  var monthIndex = function (m) { return MONTHS.indexOf(String(m).slice(0, 3)); };
+
+  function kpiCard(label, value, note) {
+    return '<div class="card kpi"><div class="kpi-label">' + label +
+      '</div><div class="kpi-value">' + value +
+      '</div><div class="kpi-note">' + note + "</div></div>";
+  }
+
+  function renderKpis(rows) {
+    var issued = rows.reduce(function (s, r) { return s + Number(r["Issued Qty"]); }, 0);
+    var stock = rows.reduce(function (s, r) { return s + Number(r["Stock Qty"]); }, 0);
+    var mats = {}; rows.forEach(function (r) { mats[r.Material] = 1; });
+    var matCount = Object.keys(mats).length;
+    var avg = rows.length ? Math.round(issued / rows.length) : 0;
+    els.kpis.innerHTML =
+      kpiCard("Records", fmt(rows.length), "of " + fmt(ALL.length) + " in the extract") +
+      kpiCard("Total issued", fmt(issued), "avg " + fmt(avg) + " per record") +
+      kpiCard("Closing stock", fmt(stock), "sum of Stock Qty") +
+      kpiCard("Materials", fmt(matCount), "distinct material codes");
+    els.kpis.setAttribute("data-issued", String(issued));
+    els.kpis.setAttribute("data-stock", String(stock));
+    els.kpis.setAttribute("data-records", String(rows.length));
+    els.kpis.setAttribute("data-materials", String(matCount));
+  }
+
+  function renderChart(rows) {
+    var totals = MONTHS.map(function () { return 0; });
+    rows.forEach(function (r) {
+      var i = monthIndex(r.Month);
+      if (i >= 0) totals[i] += Number(r["Issued Qty"]);
+    });
+    var max = Math.max.apply(null, totals.concat([1]));
+    els.chart.innerHTML = totals.map(function (v, i) {
+      var h = v === 0 ? 2 : Math.round((v / max) * 160) + 8;
+      return '<div class="bar-col" title="' + MONTHS[i] + " 2025: " + fmt(v) + ' issued">' +
+        '<span class="bar-val">' + (v ? fmt(v) : "") + "</span>" +
+        '<div class="bar" style="height:' + h + 'px"></div></div>';
+    }).join("");
+    els.axis.innerHTML = MONTHS.map(function (m) { return "<span>" + m + "</span>"; }).join("");
+    els.chart.setAttribute("data-order", MONTHS.join(","));
+    els.chart.setAttribute("data-totals", totals.join(","));
+    els.chartTotal.textContent = fmt(totals.reduce(function (a, b) { return a + b; }, 0)) + " units issued";
+  }
+
+  function renderTable(rows) {
+    if (!rows.length) {
+      els.tableHost.innerHTML =
+        '<div class="state"><h3>No movement matches these filters</h3>' +
+        "<p>Try a different plant, or clear the search term to see all 20 records.</p></div>";
+      return;
+    }
+    els.tableHost.innerHTML =
+      "<table><thead><tr><th>Material</th><th>Plant</th><th>Month</th>" +
+      '<th class="num">Issued Qty</th><th class="num">Stock Qty</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr><td class="mono-tag">' + r.Material + '</td><td><span class="tag">' + r.Plant +
+          "</span></td><td>" + r.Month + '</td><td class="num">' + fmt(Number(r["Issued Qty"])) +
+          '</td><td class="num">' + fmt(Number(r["Stock Qty"])) + "</td></tr>";
+      }).join("") + "</tbody></table>";
+  }
+
+  function selectedPlant() {
+    var on = els.plant.querySelector('.seg[aria-pressed="true"]');
+    return on ? on.getAttribute("data-plant") : "ALL";
+  }
+
+  function setPlant(value) {
+    Array.prototype.forEach.call(els.plant.querySelectorAll(".seg"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-plant") === value));
+    });
+  }
+
+  function currentRows() {
+    var p = selectedPlant();
+    var q = els.search.value.trim().toLowerCase();
+    return ALL.filter(function (r) {
+      if (p !== "ALL" && r.Plant !== p) return false;
+      if (!q) return true;
+      return (r.Material + " " + r.Plant + " " + r.Month).toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  function apply() {
+    var rows = currentRows();
+    rows = rows.slice().sort(function (a, b) {
+      var d = monthIndex(a.Month) - monthIndex(b.Month);
+      return d !== 0 ? d : String(a.Material).localeCompare(String(b.Material));
+    });
+    renderKpis(rows);
+    renderChart(rows);
+    renderTable(rows);
+    els.rowCount.textContent = "Showing " + rows.length + " of " + ALL.length + " records";
+    document.body.setAttribute("data-visible-rows", String(rows.length));
+    document.body.setAttribute("data-plant", selectedPlant());
+  }
+
+  function fail(msg) {
+    document.body.setAttribute("data-load-state", "error");
+    els.tableHost.innerHTML =
+      '<div class="error-box"><h3>Could not load dashboard_data.json</h3><p>' + msg +
+      "</p><p>Serve this page over HTTP (python3 -m http.server) so the fetch can resolve, then reload.</p></div>";
+    els.footnote.textContent = "Data fetch failed.";
+  }
+
+  els.plant.addEventListener("click", function (e) {
+    var btn = e.target.closest(".seg");
+    if (!btn) return;
+    setPlant(btn.getAttribute("data-plant"));
+    apply();
+  });
+  els.search.addEventListener("input", apply);
+  els.reset.addEventListener("click", function () {
+    setPlant("ALL"); els.search.value = ""; apply();
+  });
+  els.theme.addEventListener("click", function () {
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+    els.theme.textContent = dark ? "Dark mode" : "Light mode";
+    els.theme.setAttribute("aria-pressed", String(!dark));
+  });
+
+  fetch("dashboard_data.json", { cache: "no-store" })
+    .then(function (res) {
+      document.body.setAttribute("data-fetch-status", String(res.status));
+      if (!res.ok) throw new Error("HTTP " + res.status + " " + res.statusText);
+      return res.json();
+    })
+    .then(function (data) {
+      if (!Array.isArray(data)) throw new Error("Expected a JSON array of records.");
+      ALL = data;
+      document.body.setAttribute("data-record-count", String(ALL.length));
+      document.body.setAttribute("data-load-state", "ready");
+      var plants = Object.keys(ALL.reduce(function (m, r) { m[r.Plant] = 1; return m; }, {})).sort();
+      els.plant.innerHTML =
+        '<button type="button" class="seg" data-plant="ALL" aria-pressed="true">All plants</button>' +
+        plants.map(function (p) {
+          return '<button type="button" class="seg" data-plant="' + p + '" aria-pressed="false">' + p + "</button>";
+        }).join("");
+      els.footnote.textContent = "Source: dashboard_data.json — " + ALL.length +
+        " records fetched at runtime over HTTP. Sample data, not an SAP extract.";
+      apply();
+    })
+    .catch(function (e) { fail(e.message); });
+})();
+</script>
+</body>
+</html>
