@@ -1,0 +1,22 @@
+[
+  { "Material": "MAT-1001", "Plant": "P100", "Month": "Jan 2025", "Issued Qty": 120, "Stock Qty": 480 },
+  { "Material": "MAT-1002", "Plant": "P200", "Month": "Jan 2025", "Issued Qty": 85, "Stock Qty": 310 },
+  { "Material": "MAT-1001", "Plant": "P100", "Month": "Feb 2025", "Issued Qty": 140, "Stock Qty": 420 },
+  { "Material": "MAT-1003", "Plant": "P300", "Month": "Feb 2025", "Issued Qty": 60, "Stock Qty": 540 },
+  { "Material": "MAT-1002", "Plant": "P200", "Month": "Mar 2025", "Issued Qty": 95, "Stock Qty": 265 },
+  { "Material": "MAT-1004", "Plant": "P100", "Month": "Mar 2025", "Issued Qty": 210, "Stock Qty": 760 },
+  { "Material": "MAT-1001", "Plant": "P100", "Month": "Apr 2025", "Issued Qty": 130, "Stock Qty": 390 },
+  { "Material": "MAT-1005", "Plant": "P300", "Month": "Apr 2025", "Issued Qty": 45, "Stock Qty": 180 },
+  { "Material": "MAT-1003", "Plant": "P300", "Month": "May 2025", "Issued Qty": 75, "Stock Qty": 470 },
+  { "Material": "MAT-1002", "Plant": "P200", "Month": "May 2025", "Issued Qty": 110, "Stock Qty": 220 },
+  { "Material": "MAT-1004", "Plant": "P100", "Month": "Jun 2025", "Issued Qty": 185, "Stock Qty": 640 },
+  { "Material": "MAT-1006", "Plant": "P200", "Month": "Jun 2025", "Issued Qty": 55, "Stock Qty": 295 },
+  { "Material": "MAT-1001", "Plant": "P100", "Month": "Jul 2025", "Issued Qty": 150, "Stock Qty": 340 },
+  { "Material": "MAT-1005", "Plant": "P300", "Month": "Jul 2025", "Issued Qty": 40, "Stock Qty": 155 },
+  { "Material": "MAT-1003", "Plant": "P300", "Month": "Aug 2025", "Issued Qty": 90, "Stock Qty": 395 },
+  { "Material": "MAT-1006", "Plant": "P200", "Month": "Sep 2025", "Issued Qty": 70, "Stock Qty": 240 },
+  { "Material": "MAT-1004", "Plant": "P100", "Month": "Oct 2025", "Issued Qty": 165, "Stock Qty": 520 },
+  { "Material": "MAT-1002", "Plant": "P200", "Month": "Oct 2025", "Issued Qty": 125, "Stock Qty": 180 },
+  { "Material": "MAT-1005", "Plant": "P300", "Month": "Nov 2025", "Issued Qty": 50, "Stock Qty": 130 },
+  { "Material": "MAT-1001", "Plant": "P100", "Month": "Dec 2025", "Issued Qty": 160, "Stock Qty": 290 }
+]
